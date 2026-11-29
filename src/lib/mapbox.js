@@ -27,7 +27,7 @@ const buildGeocodingUrl = (searchText, options = {}) => {
 };
 
 export async function searchMapboxPlace(query, proximity) {
-  const searchText = String(query || "").trim().replace(/\\s+/g, " ");
+  const searchText = String(query || "").trim().replace(/\s+/g, " ");
 
   if (!MAPBOX_ACCESS_TOKEN) {
     throw new Error("Mapbox token is missing. Check EXPO_PUBLIC_MAPBOX_TOKEN in your .env file.");
