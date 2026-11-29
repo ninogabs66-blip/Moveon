@@ -132,14 +132,8 @@ export default function HomeScreen() {
 
         setCurrentLocation(coords);
         try {
-          const [address] = await Location.reverseGeocodeAsync(coords);
+          const pickupAddress = await reverseGeocodeMapbox(coords);
           if (!isMounted || pickupWasManuallySet.current) return;
-
-          const pickupAddress = address
-            ? [address.name, address.street, address.district, address.city]
-                .filter((part, index, items) => part && items.indexOf(part) === index)
-                .join(", ")
-            : "";
           setPickupText(pickupAddress || "Current Location");
         } catch (error) {
           if (isMounted && !pickupWasManuallySet.current) {
