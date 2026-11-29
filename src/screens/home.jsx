@@ -685,7 +685,6 @@ export default function HomeScreen() {
 
 const createStyles = (isDark) => StyleSheet.create({
   container: { flex: 1 },
-  map: { ...StyleSheet.absoluteFillObject },
   loadingContainer: {
     flex: 1,
     backgroundColor: isDark ? "#111c2e" : "#ffffff",
