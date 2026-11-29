@@ -1,5 +1,6 @@
 import React, { forwardRef, useMemo } from "react";
 import { StyleSheet, View } from "react-native";
+import "../lib/mapbox";
 import Mapbox, {
   Camera,
   PointAnnotation,
