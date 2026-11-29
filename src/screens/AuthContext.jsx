@@ -524,6 +524,8 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logoutUser = async () => {
+    let availabilityWarning = null;
+
     if (session?.user?.id && currentUser?.role === "driver") {
       const { error: availabilityError } = await supabase
         .from("driver_profiles")
@@ -531,17 +533,17 @@ export const AuthProvider = ({ children }) => {
         .eq("user_id", session.user.id);
 
       if (availabilityError) {
-        return {
-          success: false,
-          message: "Could not set your driver status to offline: " + availabilityError.message,
-        };
+        availabilityWarning = "Your driver status could not be updated to offline: " + availabilityError.message;
+        console.warn(availabilityWarning);
       }
     }
 
+    // Always allow the user to sign out, even if the network prevents the
+    // best-effort availability update.
     const { error } = await supabase.auth.signOut();
     if (error) return { success: false, message: error.message };
     setCurrentUser(null);
-    return { success: true };
+    return { success: true, warning: availabilityWarning };
   };
 
   const resetPassword = async (email) => {
