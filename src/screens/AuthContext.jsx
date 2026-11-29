@@ -657,7 +657,13 @@ export const AuthProvider = ({ children }) => {
       "Passenger Picked Up": "in_progress",
     })[activeBooking.status];
 
-    if (!currentDbStatus || !["accepted", "arrived", "in_progress"].includes(dbStatus)) {
+    const nextStatusByCurrent = {
+      accepted: "arrived",
+      arrived: "in_progress",
+      in_progress: "completed",
+    };
+
+    if (!currentDbStatus || nextStatusByCurrent[currentDbStatus] !== dbStatus) {
       return { success: false, message: "This ride status cannot be updated from its current state." };
     }
 
