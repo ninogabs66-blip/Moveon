@@ -593,11 +593,13 @@ export default function HomeScreen() {
           )}
 
           <View style={styles.fareRow}>
-            <View>
+            <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={styles.smallLabel}>Pickup</Text>
               <Text style={styles.bookingValue}>{activeBooking.pickup}</Text>
             </View>
-            <Text style={styles.bookingFare}>{activeBooking.fare}</Text>
+            <Text style={[styles.bookingFare, { flexShrink: 0, marginLeft: 12, textAlign: "right" }]}>
+              {activeBooking.fare}
+            </Text>
           </View>
           {activeBooking.driver_id && activeBooking.status !== "Drop Off / Complete" && (
             <TouchableOpacity
