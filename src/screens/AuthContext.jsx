@@ -548,6 +548,17 @@ export const AuthProvider = ({ children }) => {
       return { success: false, message: "Only logged-in drivers can change availability." };
     }
 
+    const verificationStatus = currentUser?.driverProfile?.verification_status;
+    if (
+      (changes.is_online === true || changes.auto_accept === true) &&
+      verificationStatus !== "approved"
+    ) {
+      return {
+        success: false,
+        message: "Your driver account must be approved before you can go online or enable auto-accept.",
+      };
+    }
+
     const update = {};
     if (typeof changes.is_online === "boolean") update.is_online = changes.is_online;
     if (typeof changes.auto_accept === "boolean") update.auto_accept = changes.auto_accept;
@@ -598,7 +609,13 @@ export const AuthProvider = ({ children }) => {
 
   const acceptBooking = async (bookingId) => {
     if (!session?.user?.id) return { success: false, message: "Please log in again." };
-    if (currentUser?.role !== "driver" || currentUser?.driverProfile?.is_online !== true) {
+    if (currentUser?.role !== "driver") {
+      return { success: false, message: "Only drivers can accept rides." };
+    }
+    if (currentUser?.driverProfile?.verification_status !== "approved") {
+      return { success: false, message: "Your driver account must be approved before accepting rides." };
+    }
+    if (currentUser?.driverProfile?.is_online !== true) {
       return { success: false, message: "Go online before accepting a ride." };
     }
 
@@ -647,6 +664,12 @@ export const AuthProvider = ({ children }) => {
       .maybeSingle();
 
     if (error) return { success: false, message: error.message };
+    if (!data) {
+      return {
+        success: false,
+        message: "This ride could not be updated. It may have changed or is no longer assigned to you. Refresh and try again.",
+      };
+    }
 
     if (dbStatus === "completed") setActiveBooking(null);
     else setActiveBooking(mapBooking(data));
