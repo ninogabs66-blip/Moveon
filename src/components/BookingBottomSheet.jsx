@@ -201,7 +201,7 @@ export default function BookingBottomSheet(p) {
         <View style={[styles.handle, dark && styles.darkHandle]} />
         {p.bookingStep === "service" ? (
           <View style={styles.serviceHeading}>
-            <Text style={[styles.serviceHeadingTitle, dark && styles.darkText]}>Hi! Anong trip natin?</Text>
+            <Text style={[styles.serviceHeadingTitle, dark && styles.darkText]}>Unsa man, Moveon na?</Text>
           </View>
         ) : (
           <View style={styles.bookingHeading}>
